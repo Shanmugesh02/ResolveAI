@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ResolveAI | Submit Ticket</title>
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS Files -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='submit_ticket.css') }}">
+
+    <!-- Lucide Icons -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <a href="{{ url_for('index') }}" class="logo">
+
+            <div class="logo-icon">
+                <i data-lucide="headset"></i>
+            </div>
+
+            Resolve<span>AI</span>
+
+        </a>
+
+        <div class="workspace">
+
+            <div class="workspace-icon">R</div>
+
+            <div>
+                <strong>Support Workspace</strong>
+                <small>AI-powered platform</small>
+            </div>
+
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="navigation">
+
+            <a href="{{ url_for('index') }}"
+               class="nav-link">
+
+                <i data-lucide="layout-dashboard"></i>
+                Overview
+
+            </a>
+
+            <a href="{{ url_for('submit_ticket') }}"
+               class="nav-link active">
+
+                <i data-lucide="ticket-plus"></i>
+                Submit Ticket
+
+            </a>
+
+            <a href="{{ url_for('customer_dashboard') }}"
+               class="nav-link">
+
+                <i data-lucide="inbox"></i>
+                My Tickets
+
+            </a>
+
+        </nav>
+
+        <div class="menu-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="{{ url_for('admin_login') }}"
+               class="nav-link">
+
+                <i data-lucide="shield-check"></i>
+                Admin Portal
+
+            </a>
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="nav-link">
+
+                <i data-lucide="chart-no-axes-combined"></i>
+                Admin Dashboard
+
+            </a>
+
+            <a href="{{ url_for('manage_thresholds') }}"
+               class="nav-link">
+
+                <i data-lucide="sliders-horizontal"></i>
+                AI Settings
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('submit_ticket') }}"
+               class="nav-link">
+
+                <i data-lucide="circle-help"></i>
+                Help & Support
+
+            </a>
+
+            <div class="profile">
+
+                <div class="avatar">
+                    <i data-lucide="user-round"></i>
+                </div>
+
+                <div>
+                    <strong>ResolveAI</strong>
+                    <small>Support Workspace</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <h1>Submit a Ticket</h1>
+
+                <p>
+                    Tell us about your issue.
+                    Our AI will help resolve it.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('index') }}"
+               class="back-btn">
+
+                <i data-lucide="arrow-left"></i>
+                Back to Overview
+
+            </a>
+
+        </header>
+
+
+        <div class="ticket-page-grid">
+
+            <!-- ================= TICKET FORM ================= -->
+
+            <section class="ticket-form-card">
+
+                <div class="form-card-header">
+
+                    <div class="form-header-icon">
+                        <i data-lucide="ticket-plus"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>Ticket Information</h2>
+
+                        <p>Fill in the details below</p>
+
+                    </div>
+
+                </div>
+
+                <form method="POST"
+                      action="{{ url_for('submit_ticket') }}"
+                      id="ticketForm">
+
+                    <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+
+                    <!-- Customer ID -->
+
+                    <div class="form-group">
+
+                        <label for="customer_id">
+                            Customer ID
+                            <span class="required">*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i data-lucide="user-round"></i>
+
+                            <input type="text"
+                            id="customer_id"
+                            name="customer_id"
+                            value="{{ session.get('customer_id', '') }}"
+                            readonly>
+
+                        </div>
+
+                        <small class="field-help">
+                             Your Customer ID is assigned automatically.
+                        </small>
+
+                    </div>
+
+
+                    <!-- Priority -->
+
+                    <fieldset class="form-group priority-fieldset">
+
+                        <legend>
+                            Priority Level
+                            <span class="required">*</span>
+                        </legend>
+
+                        <div class="priority-options">
+
+                            <!-- Low -->
+
+                            <label class="priority-option low">
+
+                                <input type="radio"
+                                       name="priority"
+                                       value="Low"
+                                       required>
+
+                                <span class="priority-content">
+
+                                    <i data-lucide="flag"></i>
+
+                                    <strong>Low</strong>
+
+                                    <small>Minor issue</small>
+
+                                </span>
+
+                            </label>
+
+                            <!-- Medium -->
+
+                            <label class="priority-option medium">
+
+                                <input type="radio"
+                                       name="priority"
+                                       value="Medium"
+                                       checked>
+
+                                <span class="priority-content">
+
+                                    <i data-lucide="flag"></i>
+
+                                    <strong>Medium</strong>
+
+                                    <small>Normal issue</small>
+
+                                </span>
+
+                            </label>
+
+                            <!-- High -->
+
+                            <label class="priority-option high">
+
+                                <input type="radio"
+                                       name="priority"
+                                       value="High">
+
+                                <span class="priority-content">
+
+                                    <i data-lucide="flag"></i>
+
+                                    <strong>High</strong>
+
+                                    <small>Urgent issue</small>
+
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </fieldset>
+
+
+                    <!-- Issue Description -->
+
+                    <div class="form-group">
+
+                        <label for="issue_description">
+
+                            Issue Description
+                            minlength="10"
+                            maxlength="2000"
+                            required
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <textarea
+                            id="issue_description"
+                            name="issue_description"
+                            placeholder="Describe the issue you are experiencing in detail..."
+                            rows="7"
+                            maxlength="2000"
+                            required></textarea>
+
+                        <div class="description-footer">
+
+                            <small class="field-help">
+                                Provide as much detail as possible.
+                            </small>
+
+                            <small id="characterCount">
+                                0 / 2000
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AI Information -->
+
+                    <div class="form-ai-notice">
+
+                        <i data-lucide="sparkles"></i>
+
+                        <div>
+
+                            <strong>AI-powered ticket processing</strong>
+
+                            <p>
+                                Your issue will be analyzed automatically
+                                to identify its category and suggest
+                                a suitable resolution.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Submit Button -->
+
+                    <button type="submit"
+                            class="submit-ticket-btn"
+                            id="submitButton">
+
+                        <i data-lucide="send"></i>
+
+                        <span id="buttonText">
+                            Submit Ticket
+                        </span>
+
+                    </button>
+
+                    <p id="submitStatus"
+                       class="submit-status"
+                       role="status"></p>
+
+                </form>
+
+            </section>
+
+
+            <!-- ================= RIGHT PANEL ================= -->
+
+            <aside class="ticket-side-panel">
+
+                <div class="ticket-ai-card">
+
+                    <div class="ticket-ai-icon">
+
+                        <i data-lucide="sparkles"></i>
+
+                    </div>
+
+                    <h2>AI-Powered Assistance</h2>
+
+                    <p>
+                        Intelligent support designed to help
+                        resolve your issues faster.
+                    </p>
+
+                    <div class="ai-feature">
+
+                        <div class="feature-icon">
+                            <i data-lucide="brain-circuit"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>Smart Classification</strong>
+
+                            <small>
+                                Automatically identifies your issue category.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="ai-feature">
+
+                        <div class="feature-icon">
+                            <i data-lucide="lightbulb"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>Resolution Suggestions</strong>
+
+                            <small>
+                                Finds relevant solutions from historical tickets.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="ai-feature">
+
+                        <div class="feature-icon">
+                            <i data-lucide="zap"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>Automatic Approval</strong>
+
+                            <small>
+                                Eligible tickets may be resolved automatically.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Helpful Tips -->
+
+                <div class="ticket-tips-card">
+
+                    <h3>
+
+                        <i data-lucide="info"></i>
+
+                        Helpful Tips
+
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            Clearly explain the problem you are facing.
+                        </li>
+
+                        <li>
+                            Include relevant error messages.
+                        </li>
+
+                        <li>
+                            Choose the appropriate priority level.
+                        </li>
+
+                        <li>
+                            Avoid sharing passwords or sensitive information.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Track Tickets -->
+
+                <div class="ticket-track-card">
+
+                    <i data-lucide="clipboard-list"></i>
+
+                    <h3>Already submitted a ticket?</h3>
+
+                    <p>
+                        Check the current status of your support requests.
+                    </p>
+
+                    <a href="{{ url_for('customer_dashboard') }}">
+
+                        View My Tickets
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+        <footer>
+
+            ResolveAI · Intelligent Customer Support System
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    // Initialize Lucide icons
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+
+    // Character counter
+
+    const description = document.getElementById(
+        "issue_description"
+    );
+
+    const characterCount = document.getElementById(
+        "characterCount"
+    );
+
+    function updateCharacterCount() {
+
+        characterCount.textContent =
+            description.value.length + " / 2000";
+
+    }
+
+    description.addEventListener(
+        "input",
+        updateCharacterCount
+    );
+
+    updateCharacterCount();
+
+
+    // Submit button loading state
+
+    const ticketForm = document.getElementById(
+        "ticketForm"
+    );
+
+    const submitButton = document.getElementById(
+        "submitButton"
+    );
+
+    const buttonText = document.getElementById(
+        "buttonText"
+    );
+
+    const submitStatus = document.getElementById(
+        "submitStatus"
+    );
+
+    ticketForm.addEventListener("submit", function () {
+
+        submitButton.disabled = true;
+
+        submitButton.classList.add("is-loading");
+
+        buttonText.textContent = "Processing Ticket...";
+
+        submitStatus.textContent =
+            "Please wait while your ticket is being analyzed.";
+
+    });
+
+    // Reset button when returning to this page
+
+    window.addEventListener("pageshow", function () {
+
+        submitButton.disabled = false;
+
+        submitButton.classList.remove("is-loading");
+
+        buttonText.textContent = "Submit Ticket";
+
+        submitStatus.textContent = "";
+
+        updateCharacterCount();
+
+    });
+
+</script>
+
+</body>
+
+</html>

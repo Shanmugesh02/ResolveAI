@@ -1,0 +1,111 @@
+
+{% extends "customer_auth_base.html" %}
+
+{% block title %}
+ResolveAI | Customer Login
+{% endblock %}
+
+
+{% block heading_icon %}
+<i data-lucide="user-round"></i>
+{% endblock %}
+
+
+{% block heading %}
+Welcome back
+{% endblock %}
+
+
+{% block subtitle %}
+Sign in to manage your support tickets.
+{% endblock %}
+
+
+{% block content %}
+
+<form method="POST"
+      action="{{ url_for('customer_login') }}"
+      class="auth-form">
+
+    <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+
+    <div class="form-group">
+
+        <label for="email">
+            Email Address
+        </label>
+
+        <div class="input-wrapper">
+
+            <i data-lucide="mail"></i>
+
+            <input type="email"
+                   id="email"
+                   name="email"
+                   placeholder="you@example.com"
+                   autocomplete="email"
+                   maxlength="254"
+                   required>
+
+        </div>
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label for="password">
+            Password
+        </label>
+
+        <div class="input-wrapper">
+
+            <i data-lucide="lock-keyhole"></i>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   autocomplete="current-password"
+                   maxlength="128"
+                   required>
+
+            <button type="button"
+                    class="password-toggle"
+                    data-target="password"
+                    aria-label="Show password">
+
+                <i data-lucide="eye"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <button type="submit"
+            class="auth-submit-btn">
+
+        Sign In
+
+        <i data-lucide="arrow-right"></i>
+
+    </button>
+
+</form>
+
+{% endblock %}
+
+
+{% block footer %}
+
+Don't have an account?
+
+<a href="{{ url_for('customer_register') }}">
+    Create Account
+</a>
+
+{% endblock %}

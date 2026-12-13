@@ -1,0 +1,85 @@
+# Private configuration
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+ocr_env/
+
+# Customer account data
+**/data/customers.csv
+
+# Private ticket records
+**/data/tickets.csv
+
+# Private environment configuration
+.env
+
+
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ocr_env/
+
+# Private customer and ticket data
+data/customers.csv
+data/tickets.csv
+data/historical_tickets.csv
+
+# Databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Logs and backups
+*.log
+*.bak
+*.backup
+backups/
+ResolveAI_Backup*/
+
+# Machine learning cache
+.cache/
+huggingface/
+models/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Build files
+build/
+dist/
+*.egg-info/
+screenshots_backup.txt
+
+# Trained machine learning model
+category_model.pkl
+
+# Temporary screenshot backup
+screenshots_backup.txt

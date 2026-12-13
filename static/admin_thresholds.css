@@ -1,0 +1,933 @@
+
+/* =========================================
+   RESOLVEAI - AI SETTINGS PAGE
+========================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ================= BACK BUTTON ================= */
+
+.settings-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 17px;
+    background: #ffffff;
+    border: 1px solid #e5e6ef;
+    border-radius: 10px;
+    color: #62667b;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.settings-back-btn:hover {
+    border-color: #6854ed;
+    color: #6854ed;
+}
+
+.settings-back-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* ================= ALERT MESSAGES ================= */
+
+.settings-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px 20px;
+    border-radius: 12px;
+    margin-top: 23px;
+}
+
+.settings-alert.success {
+    background: #eaf9f0;
+    border: 1px solid #c8ecd6;
+    color: #15834d;
+}
+
+.settings-alert.error {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #be123c;
+}
+
+.settings-alert > svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.settings-alert > div {
+    flex: 1;
+}
+
+.settings-alert strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.settings-alert p {
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 5px 0 0;
+}
+
+.dismiss-alert {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.dismiss-alert svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ================= AI HERO PANEL ================= */
+
+.settings-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    overflow: hidden;
+    background: linear-gradient(
+        125deg,
+        #5942df,
+        #7962f1,
+        #9b8df8
+    );
+    border-radius: 18px;
+    padding: 30px;
+    margin: 26px 0 23px;
+    color: #ffffff;
+}
+
+.settings-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 550px;
+}
+
+.settings-hero-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 13px;
+    margin-bottom: 18px;
+}
+
+.settings-hero-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.settings-hero-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #e9e3ff;
+    margin-bottom: 10px;
+}
+
+.settings-hero h2 {
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.8px;
+    margin: 0 0 12px;
+}
+
+.settings-hero p {
+    font-size: 13px;
+    color: #f0edff;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.settings-engine-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 19px;
+}
+
+.settings-engine-status svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* ================= HERO ILLUSTRATION ================= */
+
+.settings-hero-visual {
+    position: relative;
+    width: 240px;
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.hero-orbit {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 50%;
+}
+
+.orbit-large {
+    width: 205px;
+    height: 205px;
+}
+
+.orbit-small {
+    width: 160px;
+    height: 160px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.hero-brain {
+    position: relative;
+    z-index: 2;
+    width: 115px;
+    height: 115px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.17);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-radius: 30px;
+    transform: rotate(-8deg);
+    backdrop-filter: blur(10px);
+}
+
+.hero-brain svg {
+    width: 70px;
+    height: 70px;
+    stroke-width: 1.4;
+}
+
+.hero-floating-icon {
+    position: absolute;
+    z-index: 3;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.20);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.hero-sparkles {
+    top: 12px;
+    right: 20px;
+    transform: rotate(12deg);
+}
+
+.hero-sliders {
+    bottom: 12px;
+    left: 20px;
+    transform: rotate(-12deg);
+}
+
+
+/* ================= STATISTICS ================= */
+
+.settings-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.settings-stat-card {
+    background: #ffffff;
+    border: 1px solid #e9eaf2;
+    border-radius: 16px;
+    padding: 21px;
+}
+
+.settings-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.settings-stat-top > span {
+    color: #303248;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.settings-stat-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    flex-shrink: 0;
+}
+
+.settings-stat-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.settings-stat-icon.purple,
+.guide-icon.purple {
+    background: #eeeaff;
+    color: #6854ed;
+}
+
+.settings-stat-icon.green,
+.guide-icon.green {
+    background: #e1f8ec;
+    color: #19a966;
+}
+
+.settings-stat-icon.orange,
+.guide-icon.orange {
+    background: #fff4df;
+    color: #d99a22;
+}
+
+.settings-stat-icon.blue {
+    background: #e6f1ff;
+    color: #2588ef;
+}
+
+.settings-stat-card h2 {
+    color: #202139;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 17px 0 9px;
+}
+
+.settings-stat-card p {
+    color: #85899b;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* ================= MAIN SETTINGS GRID ================= */
+
+.settings-page-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr)
+                           minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.threshold-card,
+.settings-performance-card,
+.settings-guide-card {
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #e9eaf2;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+
+/* ================= SECTION HEADERS ================= */
+
+.settings-section-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 23px;
+}
+
+.settings-section-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eeeaff;
+    color: #6854ed;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.settings-section-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.settings-section-header h2 {
+    color: #202139;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 7px;
+}
+
+.settings-section-header p {
+    color: #85899b;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* ================= THRESHOLD ITEMS ================= */
+
+.threshold-list {
+    display: grid;
+    gap: 17px;
+}
+
+.threshold-item {
+    background: #fcfcfe;
+    border: 1px solid #e9eaf2;
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.threshold-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.threshold-category {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.threshold-category-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eeeaff;
+    color: #6854ed;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.threshold-category-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.threshold-category label {
+    display: block;
+    color: #303248;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.threshold-category small {
+    display: block;
+    color: #9296aa;
+    font-size: 10px;
+}
+
+.threshold-percentage {
+    min-width: 62px;
+    padding: 8px 11px;
+    background: #eeeaff;
+    color: #6854ed;
+    border-radius: 9px;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.threshold-percentage.low {
+    background: #fff4df;
+    color: #a76a0a;
+}
+
+.threshold-percentage.medium {
+    background: #eeeaff;
+    color: #6854ed;
+}
+
+.threshold-percentage.high {
+    background: #e1f8ec;
+    color: #15834d;
+}
+
+
+/* ================= CUSTOM RANGE SLIDER ================= */
+
+.threshold-slider {
+    --slider-progress: 0%;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: block;
+    width: 100%;
+    height: 7px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        to right,
+        #6854ed 0%,
+        #6854ed var(--slider-progress),
+        #e5e2f3 var(--slider-progress),
+        #e5e2f3 100%
+    );
+
+    cursor: pointer;
+    outline: none;
+}
+
+.threshold-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 21px;
+    height: 21px;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background: #6854ed;
+    box-shadow: 0 0 0 2px #6854ed;
+    cursor: grab;
+}
+
+.threshold-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background: #6854ed;
+    box-shadow: 0 0 0 2px #6854ed;
+    cursor: grab;
+}
+
+.threshold-slider:focus-visible {
+    outline: 3px solid #c7bfff;
+    outline-offset: 7px;
+}
+
+.threshold-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 13px;
+    color: #9296aa;
+    font-size: 10px;
+}
+
+.threshold-description {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 19px;
+    color: #85899b;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.threshold-description svg {
+    width: 14px;
+    height: 14px;
+    color: #6854ed;
+    flex-shrink: 0;
+}
+
+
+/* ================= UNSAVED CHANGES ================= */
+
+.unsaved-notice {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    padding: 12px;
+    background: #fff7e8;
+    border: 1px solid #f4e2b8;
+    border-radius: 9px;
+    color: #a76a0a;
+    font-size: 12px;
+}
+
+.unsaved-notice svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+
+/* ================= ACTION BUTTONS ================= */
+
+.threshold-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid #ececf3;
+    padding-top: 23px;
+    margin-top: 25px;
+}
+
+.settings-reset-btn,
+.settings-save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 17px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.settings-reset-btn {
+    background: #ffffff;
+    color: #62667b;
+    border: 1px solid #e1e3ed;
+}
+
+.settings-save-btn {
+    background: #6854ed;
+    color: #ffffff;
+    border: 1px solid #6854ed;
+}
+
+.settings-reset-btn svg,
+.settings-save-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.settings-reset-btn:hover:not(:disabled) {
+    border-color: #6854ed;
+    color: #6854ed;
+}
+
+.settings-save-btn:hover:not(:disabled) {
+    background: #5942df;
+    box-shadow: 0 5px 15px rgba(104, 84, 237, 0.20);
+}
+
+.settings-reset-btn:disabled,
+.settings-save-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* ================= RIGHT SIDE PANEL ================= */
+
+.settings-side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+/* ================= AUTOMATION RING ================= */
+
+.automation-ring {
+    --ring-progress: 0%;
+
+    position: relative;
+    width: 170px;
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px auto;
+
+    background: conic-gradient(
+        #6854ed 0%,
+        #6854ed var(--ring-progress),
+        #eceaf5 var(--ring-progress),
+        #eceaf5 100%
+    );
+
+    border-radius: 50%;
+}
+
+.automation-ring-center {
+    width: 137px;
+    height: 137px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+.automation-ring-center strong {
+    color: #202139;
+    font-size: 33px;
+    font-weight: 700;
+}
+
+.automation-ring-center small {
+    color: #85899b;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+
+/* ================= PERFORMANCE ROWS ================= */
+
+.performance-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    font-size: 12px;
+    color: #62667b;
+}
+
+.performance-row > span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.performance-row strong {
+    color: #303248;
+    font-weight: 600;
+}
+
+.performance-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.performance-dot.purple {
+    background: #6854ed;
+}
+
+.performance-dot.gray {
+    background: #d9d8e5;
+}
+
+.performance-row.total {
+    border-top: 1px solid #ececf3;
+    margin-top: 7px;
+    padding-top: 18px;
+}
+
+
+/* ================= THRESHOLD GUIDE ================= */
+
+.guide-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 0;
+}
+
+.guide-item + .guide-item {
+    border-top: 1px solid #edf0f5;
+}
+
+.guide-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.guide-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.guide-item strong {
+    display: block;
+    color: #303248;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.guide-item small {
+    display: block;
+    color: #85899b;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+
+/* ================= INFORMATION CARD ================= */
+
+.settings-info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 19px;
+    background: #f2efff;
+    border: 1px solid #e5dfff;
+    border-radius: 13px;
+}
+
+.settings-info-card > svg {
+    width: 21px;
+    height: 21px;
+    color: #6854ed;
+    flex-shrink: 0;
+}
+
+.settings-info-card h3 {
+    color: #6854ed;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 9px;
+}
+
+.settings-info-card p {
+    color: #77738e;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* ================= KEYBOARD ACCESSIBILITY ================= */
+
+.settings-back-btn:focus-visible,
+.settings-reset-btn:focus-visible,
+.settings-save-btn:focus-visible,
+.dismiss-alert:focus-visible {
+    outline: 3px solid #c7bfff;
+    outline-offset: 3px;
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 1200px) {
+
+    .settings-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 1050px) {
+
+    .settings-page-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .settings-hero-visual {
+        display: none;
+    }
+
+    .settings-hero {
+        padding: 23px;
+    }
+
+    .settings-hero h2 {
+        font-size: 25px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .settings-stats-grid {
+        gap: 10px;
+    }
+
+    .settings-stat-card {
+        padding: 15px;
+    }
+
+    .settings-stat-card h2 {
+        font-size: 25px;
+    }
+
+    .threshold-card,
+    .settings-performance-card,
+    .settings-guide-card {
+        padding: 17px;
+    }
+
+    .threshold-item {
+        padding: 15px;
+    }
+
+    .threshold-percentage {
+        font-size: 15px;
+    }
+
+    .threshold-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .settings-back-btn {
+        font-size: 11px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .settings-back-btn,
+    .settings-reset-btn,
+    .settings-save-btn {
+        transition: none;
+    }
+
+}

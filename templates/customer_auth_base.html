@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}ResolveAI{% endblock %}
+    </title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='customer_auth.css') }}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+<div class="auth-layout">
+
+    <!-- LEFT BRANDING PANEL -->
+
+    <aside class="brand-panel">
+
+        <a href="{{ url_for('index') }}"
+           class="brand-logo">
+
+            <div class="brand-logo-icon">
+                <i data-lucide="headset"></i>
+            </div>
+
+            ResolveAI
+
+        </a>
+
+        <div class="brand-content">
+
+            <div class="brand-label">
+                INTELLIGENT CUSTOMER SUPPORT
+            </div>
+
+            <h1>
+                Support made<br>
+                smarter.
+            </h1>
+
+            <p>
+                Submit, track and resolve your support
+                requests with an intelligent AI-powered
+                customer service platform.
+            </p>
+
+            <div class="brand-feature">
+
+                <i data-lucide="brain-circuit"></i>
+
+                <div>
+                    <strong>AI-Powered Assistance</strong>
+                    <small>Intelligent resolution suggestions</small>
+                </div>
+
+            </div>
+
+            <div class="brand-feature">
+
+                <i data-lucide="activity"></i>
+
+                <div>
+                    <strong>Real-Time Ticket Tracking</strong>
+                    <small>Monitor your support requests</small>
+                </div>
+
+            </div>
+
+            <div class="brand-feature">
+
+                <i data-lucide="shield-check"></i>
+
+                <div>
+                    <strong>Private Customer Workspace</strong>
+                    <small>Access your own support tickets</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="brand-footer">
+            ResolveAI · Intelligent Support Platform
+        </div>
+
+    </aside>
+
+
+    <!-- RIGHT AUTHENTICATION PANEL -->
+
+    <main class="auth-panel">
+
+        <div class="auth-card">
+
+            <a href="{{ url_for('index') }}"
+               class="back-link">
+
+                <i data-lucide="arrow-left"></i>
+                Back to Overview
+
+            </a>
+
+            <div class="auth-heading">
+
+                <div class="auth-heading-icon">
+                    {% block heading_icon %}{% endblock %}
+                </div>
+
+                <h2>
+                    {% block heading %}{% endblock %}
+                </h2>
+
+                <p>
+                    {% block subtitle %}{% endblock %}
+                </p>
+
+            </div>
+
+
+            {% if error %}
+
+            <div class="auth-alert error"
+                 role="alert">
+
+                <i data-lucide="circle-alert"></i>
+
+                <span>{{ error }}</span>
+
+            </div>
+
+            {% endif %}
+
+
+            {% if success %}
+
+            <div class="auth-alert success"
+                 role="status">
+
+                <i data-lucide="circle-check"></i>
+
+                <span>
+                    Account created successfully.
+                    Please sign in.
+                </span>
+
+            </div>
+
+            {% endif %}
+
+
+            {% block content %}{% endblock %}
+
+            <div class="auth-footer">
+
+                {% block footer %}{% endblock %}
+
+            </div>
+
+            <div class="admin-link">
+
+                <a href="{{ url_for('admin_login') }}">
+
+                    <i data-lucide="shield-check"></i>
+
+                    Administrator Portal
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    if (window.lucide) {
+
+        lucide.createIcons();
+
+    }
+
+    document.querySelectorAll(
+        ".password-toggle"
+    ).forEach(function(button) {
+
+        button.addEventListener(
+            "click", function() {
+
+                const input = document.getElementById(
+                    button.dataset.target
+                );
+
+                const showPassword =
+                    input.type === "password";
+
+                input.type = showPassword
+                    ? "text"
+                    : "password";
+
+                button.setAttribute(
+                    "aria-label",
+                    showPassword
+                        ? "Hide password"
+                        : "Show password"
+                );
+
+                button.innerHTML = showPassword
+                    ? '<i data-lucide="eye-off"></i>'
+                    : '<i data-lucide="eye"></i>';
+
+                if (window.lucide) {
+
+                    lucide.createIcons();
+
+                }
+
+            }
+        );
+
+    });
+
+</script>
+
+</body>
+
+</html>

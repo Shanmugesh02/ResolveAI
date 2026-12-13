@@ -1,0 +1,323 @@
+
+/* ================= GLOBAL STYLES ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    color: #24243a;
+
+    background: radial-gradient(
+        circle at top left,
+        #e5ddff,
+        #f5f3fc 55%,
+        #eeeaff
+    );
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* ================= ERROR PAGE ================= */
+
+.error-page {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+}
+
+.error-card {
+    width: 100%;
+    max-width: 480px;
+
+    padding: 42px;
+    text-align: center;
+
+    background: #ffffff;
+
+    border: 1px solid #eeebf7;
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 60px rgba(78, 56, 160, 0.08);
+
+    animation: fadeIn 0.4s ease;
+}
+
+
+/* ================= BRAND LOGO ================= */
+
+.error-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    color: #24243a;
+    font-size: 24px;
+    font-weight: 700;
+
+    margin-bottom: 35px;
+}
+
+.error-logo span {
+    color: #6854ed;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+
+    display: grid;
+    place-items: center;
+
+    background: #6854ed;
+    color: #ffffff;
+
+    border-radius: 11px;
+}
+
+.logo-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+
+/* ================= ERROR ICON ================= */
+
+.error-icon {
+    width: 88px;
+    height: 88px;
+
+    display: grid;
+    place-items: center;
+
+    margin: 0 auto 25px;
+
+    background: #eeeaff;
+    color: #6854ed;
+
+    border-radius: 24px;
+}
+
+.error-icon svg {
+    width: 43px;
+    height: 43px;
+}
+
+
+/* ================= ERROR CONTENT ================= */
+
+.error-code {
+    color: #6854ed;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 13px;
+}
+
+.error-card h1 {
+    font-size: 29px;
+    font-weight: 700;
+
+    line-height: 1.3;
+    letter-spacing: -1px;
+
+    margin-bottom: 16px;
+}
+
+.error-message {
+    color: #71758a;
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    margin-bottom: 30px;
+}
+
+
+/* ================= BUTTONS ================= */
+
+.home-btn,
+.back-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+    padding: 14px 18px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    border-radius: 11px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+/* PRIMARY BUTTON */
+
+.home-btn {
+    background: #6854ed;
+    color: #ffffff;
+
+    border: 1px solid #6854ed;
+
+    margin-bottom: 12px;
+}
+
+.home-btn:hover {
+    background: #5942df;
+
+    box-shadow:
+        0 5px 18px rgba(104, 84, 237, 0.20);
+}
+
+
+/* SECONDARY BUTTON */
+
+.back-btn {
+    background: #ffffff;
+    color: #6854ed;
+
+    border: 1px solid #e4dfff;
+}
+
+.back-btn:hover {
+    background: #f5f2ff;
+}
+
+
+/* BUTTON ICONS */
+
+.home-btn svg,
+.back-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ACCESSIBILITY */
+
+.home-btn:focus-visible,
+.back-btn:focus-visible,
+.error-logo:focus-visible {
+    outline: 3px solid #b7abff;
+    outline-offset: 3px;
+}
+
+
+/* ================= FOOTER ================= */
+
+.error-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    color: #71758a;
+
+    font-size: 11px;
+    line-height: 1.6;
+
+    border-top: 1px solid #eeedf5;
+
+    padding-top: 24px;
+    margin-top: 30px;
+}
+
+.error-footer svg {
+    width: 16px;
+    height: 16px;
+
+    color: #6854ed;
+
+    flex-shrink: 0;
+}
+
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 500px) {
+
+    .error-page {
+        padding: 16px;
+    }
+
+    .error-card {
+        padding: 28px 23px;
+        border-radius: 20px;
+    }
+
+    .error-card h1 {
+        font-size: 24px;
+    }
+
+    .error-icon {
+        width: 75px;
+        height: 75px;
+    }
+
+    .error-icon svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    .error-message {
+        font-size: 13px;
+    }
+
+}
+
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

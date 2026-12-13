@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ResolveAI | Admin Login</title>
+
+    <!-- Google Fonts -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS File -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin_login.css') }}">
+
+    <!-- Lucide Icons -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- ================= LEFT PANEL ================= -->
+
+    <section class="brand-panel">
+
+        <a href="{{ url_for('index') }}"
+           class="brand-logo">
+
+            <div class="logo-icon">
+                <i data-lucide="headset"></i>
+            </div>
+
+            <span>ResolveAI</span>
+
+        </a>
+
+
+        <div class="brand-content">
+
+            <!-- Dashboard Illustration -->
+
+            <div class="illustration">
+
+                <div class="orbit orbit-one"></div>
+
+                <div class="orbit orbit-two"></div>
+
+                <div class="dashboard-preview">
+
+                    <div class="preview-header">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                    <div class="preview-body">
+
+                        <div class="preview-sidebar">
+
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+
+                        </div>
+
+                        <div class="preview-main">
+
+                            <i data-lucide="shield-check"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="floating-icon floating-top">
+
+                    <i data-lucide="sparkles"></i>
+
+                </div>
+
+                <div class="floating-icon floating-bottom">
+
+                    <i data-lucide="chart-no-axes-combined"></i>
+
+                </div>
+
+            </div>
+
+
+            <div class="brand-description">
+
+                <span class="brand-tag">
+
+                    AI-POWERED SUPPORT PLATFORM
+
+                </span>
+
+                <h1>
+                    Intelligent support
+                    starts here.
+                </h1>
+
+                <p>
+                    Manage customer requests, monitor AI
+                    performance and deliver better support
+                    experiences from one workspace.
+                </p>
+
+            </div>
+
+
+            <!-- Platform Features -->
+
+            <div class="feature-list">
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">
+
+                        <i data-lucide="shield-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>Administrator Access</strong>
+
+                        <small>Dedicated management workspace</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">
+
+                        <i data-lucide="chart-no-axes-combined"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>Real-Time Insights</strong>
+
+                        <small>Monitor ticket performance</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">
+
+                        <i data-lucide="sparkles"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>AI-Powered Resolution</strong>
+
+                        <small>Intelligent customer assistance</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="brand-footer">
+
+            ResolveAI · Support Management Platform
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= RIGHT PANEL ================= -->
+
+    <section class="login-panel">
+
+        <a href="{{ url_for('index') }}"
+           class="back-link">
+
+            <i data-lucide="arrow-left"></i>
+
+            Back to Overview
+
+        </a>
+
+
+        <div class="login-content">
+
+            <div class="login-icon">
+
+                <i data-lucide="shield-check"></i>
+
+            </div>
+
+
+            <div class="login-heading">
+
+                <span class="portal-label">
+
+                    ADMIN PORTAL
+
+                </span>
+
+                <h2>Welcome back!</h2>
+
+                <p>
+                    Sign in to your administrator account
+                    to manage your support workspace.
+                </p>
+
+            </div>
+
+
+            <!-- ================= ERROR MESSAGE ================= -->
+
+            {% if error %}
+
+            <div class="error-message" role="alert">
+
+                <i data-lucide="circle-alert"></i>
+
+                <div>
+
+                    <strong>Login unsuccessful</strong>
+
+                    <p>{{ error }}. Please try again.</p>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- ================= LOGIN FORM ================= -->
+
+            <form method="POST"
+                  action="{{ url_for('admin_login') }}"
+                  id="loginForm">
+
+                <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+
+
+                <!-- Username -->
+
+                <div class="form-group">
+
+                    <label for="username">
+
+                        Username
+
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i data-lucide="user-round"
+                           class="input-icon"></i>
+
+                        <input type="text"
+                               id="username"
+                               name="username"
+                               placeholder="Enter your username"
+                               autocomplete="username"
+                               value="{{ request.form.get('username', '') }}"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Password -->
+
+                <div class="form-group">
+
+                    <label for="password">
+
+                        Password
+
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i data-lucide="lock-keyhole"
+                           class="input-icon"></i>
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                id="togglePassword"
+                                class="password-toggle"
+                                aria-label="Show password"
+                                aria-pressed="false">
+
+                            <i data-lucide="eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Submit Button -->
+
+                <button type="submit"
+                        class="login-button"
+                        id="loginButton">
+
+                    <span id="buttonText">
+
+                        Sign In
+
+                    </span>
+
+                    <i data-lucide="arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <div class="login-divider"></div>
+
+
+            <div class="security-notice">
+
+                <i data-lucide="shield-check"></i>
+
+                <span>
+
+                    Authorized administrators only
+
+                </span>
+
+            </div>
+
+
+            <div class="customer-link">
+
+                Looking for your support tickets?
+
+                <a href="{{ url_for('customer_dashboard') }}">
+
+                    Customer Portal
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <footer class="login-footer">
+
+            ResolveAI · Intelligent Customer Support
+
+        </footer>
+
+    </section>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    // Initialize Lucide icons
+
+    if (window.lucide) {
+
+        lucide.createIcons();
+
+    }
+
+
+    // Show and hide password
+
+    const passwordInput = document.getElementById(
+        "password"
+    );
+
+    const togglePassword = document.getElementById(
+        "togglePassword"
+    );
+
+
+    togglePassword.addEventListener("click", function () {
+
+        const isHidden =
+            passwordInput.type === "password";
+
+        passwordInput.type =
+            isHidden ? "text" : "password";
+
+        this.innerHTML = isHidden
+            ? '<i data-lucide="eye-off"></i>'
+            : '<i data-lucide="eye"></i>';
+
+        this.setAttribute(
+            "aria-label",
+            isHidden ? "Hide password" : "Show password"
+        );
+
+        this.setAttribute(
+            "aria-pressed",
+            String(isHidden)
+        );
+
+        if (window.lucide) {
+
+            lucide.createIcons();
+
+        }
+
+    });
+
+
+    // Login loading state
+
+    const loginForm = document.getElementById(
+        "loginForm"
+    );
+
+    const loginButton = document.getElementById(
+        "loginButton"
+    );
+
+    const buttonText = document.getElementById(
+        "buttonText"
+    );
+
+
+    loginForm.addEventListener("submit", function () {
+
+        loginButton.disabled = true;
+
+        buttonText.textContent = "Signing in...";
+
+        loginButton.classList.add("loading");
+
+    });
+
+
+    // Restore button when returning through browser history
+
+    window.addEventListener("pageshow", function () {
+
+        loginButton.disabled = false;
+
+        buttonText.textContent = "Sign In";
+
+        loginButton.classList.remove("loading");
+
+    });
+
+</script>
+
+</body>
+
+</html>

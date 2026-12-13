@@ -1,0 +1,1136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ResolveAI | AI Settings</title>
+
+    <!-- Google Fonts -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Shared Dashboard CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='dashboard.css') }}">
+
+    <!-- AI Settings CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin_thresholds.css') }}">
+
+    <!-- Lucide Icons -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <a href="{{ url_for('index') }}" class="logo">
+
+            <div class="logo-icon">
+                <i data-lucide="headset"></i>
+            </div>
+
+            Resolve<span>AI</span>
+
+        </a>
+
+        <div class="workspace">
+
+            <div class="workspace-icon">A</div>
+
+            <div>
+                <strong>Admin Workspace</strong>
+                <small>Administrator</small>
+            </div>
+
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="navigation">
+
+            <a href="{{ url_for('index') }}"
+               class="nav-link">
+
+                <i data-lucide="layout-dashboard"></i>
+                Overview
+
+            </a>
+
+            <a href="{{ url_for('submit_ticket') }}"
+               class="nav-link">
+
+                <i data-lucide="ticket-plus"></i>
+                Submit Ticket
+
+            </a>
+
+            <a href="{{ url_for('customer_dashboard') }}"
+               class="nav-link">
+
+                <i data-lucide="inbox"></i>
+                My Tickets
+
+            </a>
+
+        </nav>
+
+        <div class="menu-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="{{ url_for('admin_login') }}"
+               class="nav-link">
+
+                <i data-lucide="shield-check"></i>
+                Admin Portal
+
+            </a>
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="nav-link">
+
+                <i data-lucide="chart-no-axes-combined"></i>
+                Admin Dashboard
+
+            </a>
+
+            <a href="{{ url_for('manage_thresholds') }}"
+               class="nav-link active">
+
+                <i data-lucide="sliders-horizontal"></i>
+                AI Settings
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <form method="POST"
+      action="{{ url_for('admin_logout') }}"
+      class="logout-form">
+      <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+
+    <button type="submit"
+            class="logout-btn">
+
+        <i data-lucide="log-out"></i>
+
+        Sign Out
+
+    </button>
+
+</form>
+
+            <div class="profile">
+
+                <div class="avatar">
+                    <i data-lucide="shield-check"></i>
+                </div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Admin Workspace</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <h1>AI Settings</h1>
+
+                <p>
+                    Configure intelligent ticket automation
+                    and confidence thresholds.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="settings-back-btn">
+
+                <i data-lucide="arrow-left"></i>
+                Admin Dashboard
+
+            </a>
+
+        </header>
+
+
+        <!-- ================= SUCCESS MESSAGE ================= -->
+
+        {% if success %}
+
+        <div class="settings-alert success"
+             role="status">
+
+            <i data-lucide="circle-check"></i>
+
+            <div>
+
+                <strong>Settings updated successfully!</strong>
+
+                <p>
+                    Your AI confidence thresholds
+                    have been updated.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="dismiss-alert"
+                    aria-label="Dismiss message">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- ================= ERROR MESSAGE ================= -->
+
+        {% if error %}
+
+        <div class="settings-alert error"
+             role="alert">
+
+            <i data-lucide="circle-alert"></i>
+
+            <div>
+
+                <strong>Unable to save settings</strong>
+
+                <p>{{ error }}</p>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- ================= AI HERO PANEL ================= -->
+
+        <section class="settings-hero">
+
+            <div class="settings-hero-content">
+
+                <div class="settings-hero-icon">
+
+                    <i data-lucide="brain-circuit"></i>
+
+                </div>
+
+                <span class="settings-hero-label">
+
+                    INTELLIGENT AUTOMATION
+
+                </span>
+
+                <h2>Fine-tune your AI engine.</h2>
+
+                <p>
+                    Configure category-specific confidence
+                    thresholds to balance automatic resolution
+                    and administrator review.
+                </p>
+
+                <div class="settings-engine-status">
+
+                    <i data-lucide="settings"></i>
+
+                    AI Configuration
+
+                </div>
+
+            </div>
+
+            <div class="settings-hero-visual"
+                 aria-hidden="true">
+
+                <div class="hero-orbit orbit-large"></div>
+
+                <div class="hero-orbit orbit-small"></div>
+
+                <div class="hero-brain">
+
+                    <i data-lucide="brain-circuit"></i>
+
+                </div>
+
+                <div class="hero-floating-icon hero-sparkles">
+
+                    <i data-lucide="sparkles"></i>
+
+                </div>
+
+                <div class="hero-floating-icon hero-sliders">
+
+                    <i data-lucide="sliders-horizontal"></i>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section class="settings-stats-grid">
+
+            <div class="settings-stat-card">
+
+                <div class="settings-stat-top">
+
+                    <span>AI Resolved</span>
+
+                    <div class="settings-stat-icon purple">
+
+                        <i data-lucide="bot"></i>
+
+                    </div>
+
+                </div>
+
+                <h2>{{ ai_approved }}</h2>
+
+                <p>Automatically resolved tickets</p>
+
+            </div>
+
+
+            <div class="settings-stat-card">
+
+                <div class="settings-stat-top">
+
+                    <span>Automation Rate</span>
+
+                    <div class="settings-stat-icon green">
+
+                        <i data-lucide="activity"></i>
+
+                    </div>
+
+                </div>
+
+                <h2>{{ automation_rate }}%</h2>
+
+                <p>Of all submitted tickets</p>
+
+            </div>
+
+
+            <div class="settings-stat-card">
+
+                <div class="settings-stat-top">
+
+                    <span>Pending Review</span>
+
+                    <div class="settings-stat-icon orange">
+
+                        <i data-lucide="clock"></i>
+
+                    </div>
+
+                </div>
+
+                <h2>{{ pending_tickets }}</h2>
+
+                <p>Awaiting manual resolution</p>
+
+            </div>
+
+
+            <div class="settings-stat-card">
+
+                <div class="settings-stat-top">
+
+                    <span>Average Threshold</span>
+
+                    <div class="settings-stat-icon blue">
+
+                        <i data-lucide="gauge"></i>
+
+                    </div>
+
+                </div>
+
+                <h2 id="averageThreshold">
+
+                    {{ average_threshold }}%
+
+                </h2>
+
+                <p>Current slider average</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SETTINGS GRID ================= -->
+
+        <div class="settings-page-grid">
+
+
+            <!-- ================= THRESHOLD FORM ================= -->
+
+            <section class="threshold-card">
+
+                <div class="settings-section-header">
+
+                    <div class="settings-section-icon">
+
+                        <i data-lucide="sliders-horizontal"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2>Confidence Thresholds</h2>
+
+                        <p>
+                            Configure automatic approval
+                            requirements for each category.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form method="POST"
+                      action="{{ url_for('manage_thresholds') }}"
+                      id="thresholdForm">
+
+                    <div class="threshold-list">
+
+                        {% for category, threshold in thresholds.items() %}
+
+                        <div class="threshold-item">
+
+                            <div class="threshold-item-header">
+
+                                <div class="threshold-category">
+
+                                    <div class="threshold-category-icon">
+
+                                        {% set category_name = category | lower %}
+
+                                        {% if 'network' in category_name %}
+
+                                        <i data-lucide="wifi"></i>
+
+                                        {% elif 'billing' in category_name or 'payment' in category_name %}
+
+                                        <i data-lucide="wallet"></i>
+
+                                        {% elif 'account' in category_name %}
+
+                                        <i data-lucide="user-round"></i>
+
+                                        {% elif 'technical' in category_name %}
+
+                                        <i data-lucide="monitor"></i>
+
+                                        {% elif 'software' in category_name %}
+
+                                        <i data-lucide="code"></i>
+
+                                        {% elif 'hardware' in category_name %}
+
+                                        <i data-lucide="cpu"></i>
+
+                                        {% else %}
+
+                                        <i data-lucide="layers"></i>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                    <div>
+
+                                        <label for="threshold-{{ loop.index }}">
+
+                                            {{ category | replace('_', ' ') | title }}
+
+                                        </label>
+
+                                        <small>
+
+                                            Minimum AI confidence
+
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="threshold-percentage">
+
+                                    {{ (threshold * 100) | round(2) }}%
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Slider -->
+
+                            <input type="range"
+                                   id="threshold-{{ loop.index }}"
+                                   name="threshold_{{ category }}"
+                                   class="threshold-slider"
+                                   min="0"
+                                   max="1"
+                                   step="0.0001"
+                                   value="{{ threshold }}"
+                                   data-original="{{ threshold }}">
+
+
+                            <div class="threshold-scale">
+
+                                <span>0%</span>
+
+                                <span>25%</span>
+
+                                <span>50%</span>
+
+                                <span>75%</span>
+
+                                <span>100%</span>
+
+                            </div>
+
+
+                            <div class="threshold-description">
+
+                                <i data-lucide="info"></i>
+
+                                <span class="threshold-description-text">
+
+                                    Adjust the confidence requirement.
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        {% else %}
+
+                        <p>No AI categories are configured.</p>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Unsaved Changes Notice -->
+
+                    <div class="unsaved-notice"
+                         id="unsavedNotice"
+                         role="status"
+                         hidden>
+
+                        <i data-lucide="circle-alert"></i>
+
+                        You have unsaved threshold changes.
+
+                    </div>
+
+
+                    <!-- Save and Reset Buttons -->
+
+                    <div class="threshold-actions">
+
+                        <button type="button"
+                                id="resetThresholds"
+                                class="settings-reset-btn"
+                                disabled>
+
+                            <i data-lucide="rotate-ccw"></i>
+
+                            Reset Changes
+
+                        </button>
+
+                        <button type="submit"
+                                id="saveSettings"
+                                class="settings-save-btn"
+                                disabled>
+
+                            <i data-lucide="save"></i>
+
+                            <span id="saveButtonText">
+
+                                Save AI Settings
+
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- ================= RIGHT SIDE PANEL ================= -->
+
+            <aside class="settings-side-panel">
+
+
+                <!-- AI Performance Card -->
+
+                <section class="settings-performance-card">
+
+                    <div class="settings-section-header">
+
+                        <div class="settings-section-icon">
+
+                            <i data-lucide="chart-pie"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2>AI Performance</h2>
+
+                            <p>Recorded ticket outcomes</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="automation-ring"
+                         data-progress="{{ automation_rate }}">
+
+                        <div class="automation-ring-center">
+
+                            <strong>
+
+                                {{ automation_rate }}%
+
+                            </strong>
+
+                            <small>Automated</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="performance-row">
+
+                        <span>
+
+                            <span class="performance-dot purple"></span>
+
+                            AI Resolved
+
+                        </span>
+
+                        <strong>{{ ai_approved }}</strong>
+
+                    </div>
+
+
+                    <div class="performance-row">
+
+                        <span>
+
+                            <span class="performance-dot gray"></span>
+
+                            Other Tickets
+
+                        </span>
+
+                        <strong>
+
+                            {{ total_tickets - ai_approved }}
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="performance-row total">
+
+                        <span>Total Tickets</span>
+
+                        <strong>{{ total_tickets }}</strong>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Threshold Guide -->
+
+                <section class="settings-guide-card">
+
+                    <div class="settings-section-header">
+
+                        <div class="settings-section-icon">
+
+                            <i data-lucide="lightbulb"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2>Threshold Guide</h2>
+
+                            <p>Understand your AI settings</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="guide-item">
+
+                        <div class="guide-icon green">
+
+                            <i data-lucide="zap"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Lower Threshold</strong>
+
+                            <small>
+                                Allows more tickets to meet
+                                the confidence requirement.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="guide-item">
+
+                        <div class="guide-icon purple">
+
+                            <i data-lucide="scale"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Balanced Threshold</strong>
+
+                            <small>
+                                Balance automation with
+                                careful manual review.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="guide-item">
+
+                        <div class="guide-icon orange">
+
+                            <i data-lucide="shield-check"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Higher Threshold</strong>
+
+                            <small>
+                                Requires stronger AI confidence
+                                for automatic approval.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Important Notice -->
+
+                <section class="settings-info-card">
+
+                    <i data-lucide="info"></i>
+
+                    <div>
+
+                        <h3>Important Information</h3>
+
+                        <p>
+                            Threshold changes affect future
+                            AI approval evaluations. Previously
+                            resolved tickets remain unchanged.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+
+        <footer>
+
+            ResolveAI · AI Configuration Workspace
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    // Initialize Lucide icons
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+
+    // Select all slider elements
+
+    const sliders = Array.from(
+        document.querySelectorAll(".threshold-slider")
+    );
+
+    const averageThreshold = document.getElementById(
+        "averageThreshold"
+    );
+
+    const unsavedNotice = document.getElementById(
+        "unsavedNotice"
+    );
+
+    const saveButton = document.getElementById(
+        "saveSettings"
+    );
+
+    const resetButton = document.getElementById(
+        "resetThresholds"
+    );
+
+    const thresholdForm = document.getElementById(
+        "thresholdForm"
+    );
+
+    let hasChanges = false;
+
+    let isSubmitting = false;
+
+
+    // Update individual slider
+
+    function updateSlider(slider) {
+
+        const item = slider.closest(
+            ".threshold-item"
+        );
+
+        const percentage = Math.round(
+            Number(slider.value) * 10000
+        ) / 100;
+
+        const percentageLabel = item.querySelector(
+            ".threshold-percentage"
+        );
+
+        const description = item.querySelector(
+            ".threshold-description-text"
+        );
+
+        percentageLabel.textContent =
+            percentage + "%";
+
+        slider.style.setProperty(
+            "--slider-progress",
+            percentage + "%"
+        );
+
+
+        // Dynamic threshold explanation
+
+        if (percentage < 60) {
+
+            description.textContent =
+                "Less selective — review automation quality.";
+
+            percentageLabel.className =
+                "threshold-percentage low";
+
+        } else if (percentage < 85) {
+
+            description.textContent =
+                "Moderate confidence requirement.";
+
+            percentageLabel.className =
+                "threshold-percentage medium";
+
+        } else {
+
+            description.textContent =
+                "More selective confidence requirement.";
+
+            percentageLabel.className =
+                "threshold-percentage high";
+
+        }
+
+    }
+
+
+    // Calculate average and detect changes
+
+    function updateSettingsState() {
+
+        let total = 0;
+
+        hasChanges = false;
+
+        sliders.forEach(function (slider) {
+
+            total += Number(slider.value);
+
+            if (
+                Math.abs(
+                    Number(slider.value) -
+                    Number(slider.dataset.original)
+                ) > 0.0000001
+            ) {
+
+                hasChanges = true;
+
+            }
+
+        });
+
+        const average = sliders.length
+            ? Math.round(
+                total / sliders.length * 100
+            )
+            : 0;
+
+        averageThreshold.textContent =
+            average + "%";
+
+        unsavedNotice.hidden = !hasChanges;
+
+        saveButton.disabled = !hasChanges;
+
+        resetButton.disabled = !hasChanges;
+
+    }
+
+
+    // Initialize sliders and listen for changes
+
+    sliders.forEach(function (slider) {
+
+        updateSlider(slider);
+
+        slider.addEventListener(
+            "input", function () {
+
+                updateSlider(slider);
+
+                updateSettingsState();
+
+            }
+        );
+
+    });
+
+    updateSettingsState();
+
+
+    // Reset unsaved changes
+
+    resetButton.addEventListener(
+        "click", function () {
+
+            sliders.forEach(function (slider) {
+
+                slider.value =
+                    slider.dataset.original;
+
+                updateSlider(slider);
+
+            });
+
+            updateSettingsState();
+
+        }
+    );
+
+
+    // Save settings
+
+    thresholdForm.addEventListener(
+        "submit", function (event) {
+
+            if (!hasChanges) {
+
+                event.preventDefault();
+
+                return;
+
+            }
+
+            const confirmed = confirm(
+                "Save the updated AI confidence thresholds?"
+            );
+
+            if (!confirmed) {
+
+                event.preventDefault();
+
+                return;
+
+            }
+
+            isSubmitting = true;
+
+            saveButton.disabled = true;
+
+            document.getElementById(
+                "saveButtonText"
+            ).textContent = "Saving...";
+
+        }
+    );
+
+
+    // Warn before leaving with unsaved changes
+
+    window.addEventListener(
+        "beforeunload", function (event) {
+
+            if (hasChanges && !isSubmitting) {
+
+                event.preventDefault();
+
+                event.returnValue = "";
+
+            }
+
+        }
+    );
+
+
+    // Restore button state on browser history navigation
+
+    window.addEventListener(
+        "pageshow", function () {
+
+            isSubmitting = false;
+
+            document.getElementById(
+                "saveButtonText"
+            ).textContent = "Save AI Settings";
+
+            sliders.forEach(updateSlider);
+
+            updateSettingsState();
+
+        }
+    );
+
+
+    // Automation ring
+
+    document.querySelectorAll(
+        ".automation-ring"
+    ).forEach(function (ring) {
+
+        const progress = Math.max(
+            0,
+            Math.min(
+                100,
+                Number(ring.dataset.progress) || 0
+            )
+        );
+
+        ring.style.setProperty(
+            "--ring-progress",
+            progress + "%"
+        );
+
+    });
+
+
+    // Dismiss success message
+
+    document.querySelectorAll(
+        ".dismiss-alert"
+    ).forEach(function (button) {
+
+        button.addEventListener(
+            "click", function () {
+
+                this.closest(
+                    ".settings-alert"
+                ).remove();
+
+            }
+        );
+
+    });
+
+</script>
+
+</body>
+
+</html>

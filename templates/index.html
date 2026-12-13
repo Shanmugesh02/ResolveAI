@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ResolveAI | Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='dashboard.css') }}">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <a href="{{ url_for('index') }}" class="logo">
+            <div class="logo-icon">
+                <i data-lucide="headset"></i>
+            </div>
+            Resolve<span>AI</span>
+        </a>
+
+        <div class="workspace">
+            <div class="workspace-icon">R</div>
+            <div>
+                <strong>Support Workspace</strong>
+                <small>AI-powered platform</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="navigation">
+
+            <a href="{{ url_for('index') }}"
+               class="nav-link active">
+                <i data-lucide="layout-dashboard"></i>
+                Overview
+            </a>
+
+            <a href="{{ url_for('submit_ticket') }}"
+               class="nav-link">
+                <i data-lucide="ticket-plus"></i>
+                Submit Ticket
+            </a>
+
+            <a href="{{ url_for('customer_dashboard') }}"
+               class="nav-link">
+                <i data-lucide="inbox"></i>
+                My Tickets
+            </a>
+
+        </nav>
+
+        <div class="menu-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="{{ url_for('admin_login') }}"
+               class="nav-link">
+                <i data-lucide="shield-check"></i>
+                Admin Portal
+            </a>
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="nav-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                Admin Dashboard
+            </a>
+
+            <a href="{{ url_for('manage_thresholds') }}"
+               class="nav-link">
+                <i data-lucide="sliders-horizontal"></i>
+                AI Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('submit_ticket') }}"
+               class="nav-link">
+                <i data-lucide="circle-help"></i>
+                Help & Support
+            </a>
+
+            <div class="profile">
+                <div class="avatar">
+                    <i data-lucide="user-round"></i>
+                </div>
+                <div>
+                    <strong>ResolveAI</strong>
+                    <small>Support Workspace</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Welcome to ResolveAI 👋</h1>
+                <p>Here's what's happening with your support workspace.</p>
+            </div>
+
+            <a href="{{ url_for('submit_ticket') }}"
+               class="primary-btn">
+                <i data-lucide="plus"></i>
+                New Ticket
+            </a>
+
+        </header>
+
+        <div class="demo-notice">
+            <i data-lucide="circle-check"></i>
+            Dashboard connected to live ticket data
+        </div>
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Tickets</span>
+                    <div class="stat-icon purple">
+                        <i data-lucide="ticket"></i>
+                    </div>
+                </div>
+                <h2>{{ total_tickets }}</h2>
+                <p>All support requests</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Pending Tickets</span>
+                    <div class="stat-icon orange">
+                        <i data-lucide="clock"></i>
+                    </div>
+                </div>
+                <h2>{{ pending_tickets }}</h2>
+                <p>Awaiting resolution</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Resolved Tickets</span>
+                    <div class="stat-icon green">
+                        <i data-lucide="circle-check"></i>
+                    </div>
+                </div>
+                <h2>{{ resolved_tickets }}</h2>
+                <p>Successfully completed</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>AI Approved</span>
+                    <div class="stat-icon blue">
+                        <i data-lucide="sparkles"></i>
+                    </div>
+                </div>
+                <h2>{{ ai_approved }}</h2>
+                <p>Automatically approved</p>
+            </div>
+
+        </section>
+
+
+        <!-- ================= DASHBOARD GRID ================= -->
+
+        <section class="dashboard-grid">
+
+            <!-- Ticket Volume -->
+
+            <div class="panel volume-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Ticket Volume</h3>
+                        <p>Tickets created vs currently resolved by creation day</p>
+                    </div>
+
+                    <span class="period">
+                        <i data-lucide="calendar-days"></i>
+                        Last 7 days
+                    </span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="ticketChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- Right Side -->
+
+            <div class="right-column">
+
+                <!-- AI Activity -->
+
+                
+<div class="ai-panel">
+
+    <div class="ai-header">
+        <i data-lucide="sparkles"></i>
+        <h3>AI Activity</h3>
+    </div>
+
+    <p>Intelligent ticket resolution</p>
+
+    <div class="activity-item">
+
+        <div class="activity-icon">
+            <i data-lucide="bot"></i>
+        </div>
+
+        <div>
+            {% if ai_approved > 0 %}
+
+            <strong>
+                {{ ai_approved }} tickets automatically resolved
+            </strong>
+
+            <small>
+                {{ ai_automation_rate }}% of all tickets handled by AI
+            </small>
+
+            {% else %}
+
+            <strong>No AI resolutions yet</strong>
+
+            <small>
+                Waiting for eligible support tickets
+            </small>
+
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="ai-metrics">
+
+        <div class="ai-metric">
+            <span>AI Resolved</span>
+            <strong>{{ ai_approved }}</strong>
+        </div>
+
+        <div class="ai-metric">
+            <span>Automation Rate</span>
+            <strong>{{ ai_automation_rate }}%</strong>
+        </div>
+
+    </div>
+
+</div>
+
+
+                <!-- Category Distribution -->
+
+                <div class="panel category-panel">
+
+                    <h3>Tickets by Category</h3>
+                    <p>Distribution of support requests</p>
+
+                    <div class="category-list">
+
+    {% for category in categories %}
+
+    <div class="category-row">
+
+        <span>{{ category.name }}</span>
+
+        <div class="progress-track">
+
+            <div class="progress-fill"
+                 data-percentage="{{ category.percentage }}"
+                 data-color="{{ category.color }}">
+            </div>
+
+        </div>
+
+        <strong>{{ category.count }}</strong>
+
+    </div>
+
+    {% else %}
+
+    <p>No tickets available yet.</p>
+
+    {% endfor %}
+
+</div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Recent Tickets -->
+
+            
+<div class="panel recent-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h3>Recent Tickets</h3>
+            <p>Latest customer support requests</p>
+        </div>
+
+        <a href="{{ url_for('customer_dashboard') }}"
+           class="view-btn">
+
+            View My Tickets
+
+            <i data-lucide="chevron-right"></i>
+
+        </a>
+
+    </div>
+
+    {% if session.get('admin_logged_in') %}
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Ticket ID</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for ticket in recent_tickets %}
+
+                <tr>
+
+                    <td>#{{ ticket.ticket_id }}</td>
+
+                    <td>{{ ticket.category }}</td>
+
+                    <td>{{ ticket.priority }}</td>
+
+                    <td>
+                        <span class="status {{ ticket.status_class }}">
+                            {{ ticket.status }}
+                        </span>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4">
+                        No tickets available yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="table-wrapper">
+
+        <p>Sign in as an administrator to view recent support tickets.</p>
+
+        <a href="{{ url_for('admin_login') }}"
+           class="view-btn">
+            Admin Login
+            <i data-lucide="chevron-right"></i>
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+
+            <!-- Resolution Rate -->
+
+            <div class="panel resolution-panel">
+
+                <h3>Resolution Rate</h3>
+                <p>Overall ticket resolution performance</p>
+
+                <div class="resolution-content">
+
+                    <div class="donut-container">
+
+                        <canvas id="resolutionChart"></canvas>
+
+                        <div class="donut-label">
+                            <strong>{{ resolution_rate }}%</strong>
+                            <small>Resolved</small>
+                        </div>
+
+                    </div>
+
+                    <div class="resolution-details">
+
+                        <div>
+                            <span class="dot green-dot"></span>
+                            Resolved
+                            <strong>{{ resolved_tickets }}</strong>
+                        </div>
+
+                        <div>
+                            <span class="dot orange-dot"></span>
+                            Pending
+                            <strong>{{ pending_tickets }}</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            ResolveAI · Intelligent Customer Support System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<div id="dashboard-data" hidden
+     data-labels='{{ chart_labels | tojson }}'
+     data-incoming='{{ incoming_data | tojson }}'
+     data-resolved='{{ resolved_data | tojson }}'
+     data-resolved-total='{{ resolved_tickets | tojson }}'
+     data-pending-total='{{ pending_tickets | tojson }}'>
+</div>
+
+<script>
+    const dashboardData = document.getElementById("dashboard-data").dataset;
+
+    document.querySelectorAll(".progress-fill[data-percentage]").forEach(bar => {
+        bar.style.width = `${bar.dataset.percentage}%`;
+        bar.style.backgroundColor = bar.dataset.color;
+    });
+
+    // Display Lucide icons
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+    if (window.Chart) {
+
+        Chart.defaults.font.family = "Inter, sans-serif";
+        Chart.defaults.color = "#85899b";
+
+        // Ticket Volume Line Chart
+
+
+        new Chart(document.getElementById("ticketChart"), {
+
+            type: "line",
+
+            data: {
+
+                labels: JSON.parse(dashboardData.labels),
+
+                datasets: [
+
+                    {
+                        label: "Incoming",
+                        data: JSON.parse(dashboardData.incoming),
+                        borderColor: "#6854ed",
+                        backgroundColor: "rgba(104,84,237,0.07)",
+                        tension: 0.35,
+                        fill: true,
+                        borderWidth: 2,
+                        pointRadius: 4,
+                        pointBackgroundColor: "#ffffff"
+                    },
+
+                    {
+                        label: "Currently resolved",
+                        data: JSON.parse(dashboardData.resolved),
+                        borderColor: "#19c66b",
+                        tension: 0.35,
+                        borderWidth: 2,
+                        pointRadius: 4,
+                        pointBackgroundColor: "#ffffff"
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        position: "bottom",
+                        labels: {
+                            usePointStyle: true,
+                            padding: 20
+                        }
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: "#eeeeF5"
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+
+            }
+
+        });
+
+
+        // Resolution Doughnut Chart
+
+        new Chart(document.getElementById("resolutionChart"), {
+
+            type: "doughnut",
+
+            data: {
+
+                labels: ["Resolved", "Pending"],
+
+                datasets: [{
+                    data: [
+                        JSON.parse(dashboardData.resolvedTotal),
+                        JSON.parse(dashboardData.pendingTotal)
+                    ],
+                    backgroundColor: [
+                        "#19c66b",
+                        "#edf0f5"
+                    ],
+                    borderWidth: 0,
+                    borderRadius: 6
+                }]
+
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: "82%",
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+
+        });
+
+    }
+
+</script>
+
+</body>
+</html>

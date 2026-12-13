@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ResolveAI | Error {{ error_code }}</title>
+
+    <!-- Google Fonts -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Error Page CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='error.css') }}">
+
+    <!-- Lucide Icons -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+    <main class="error-page">
+
+        <div class="error-card">
+
+            <!-- BRAND LOGO -->
+
+            <a href="{{ url_for('index') }}"
+               class="error-logo">
+
+                <div class="logo-icon">
+
+                    <i data-lucide="headset"></i>
+
+                </div>
+
+                <div>
+                    Resolve<span>AI</span>
+                </div>
+
+            </a>
+
+
+            <!-- ERROR ICON -->
+
+            <div class="error-icon">
+
+                <i data-lucide="{{ error_icon }}"></i>
+
+            </div>
+
+
+            <!-- ERROR CODE -->
+
+            <div class="error-code">
+
+                ERROR {{ error_code }}
+
+            </div>
+
+
+            <!-- ERROR TITLE -->
+
+            <h1>
+
+                {{ error_title }}
+
+            </h1>
+
+
+            <!-- ERROR DESCRIPTION -->
+
+            <p class="error-message">
+
+                {{ error_message }}
+
+            </p>
+
+
+            <!-- HOME BUTTON -->
+
+            <a href="{{ url_for('index') }}"
+               class="home-btn">
+
+                <i data-lucide="house"></i>
+
+                Back to Overview
+
+            </a>
+
+
+            <!-- BACK BUTTON -->
+
+            <button type="button"
+                    class="back-btn"
+                    id="backButton">
+
+                <i data-lucide="arrow-left"></i>
+
+                Go Back
+
+            </button>
+
+
+            <!-- FOOTER -->
+
+            <div class="error-footer">
+
+                <i data-lucide="shield-check"></i>
+
+                <span>
+                    ResolveAI · Intelligent Support Platform
+                </span>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Initialize Lucide icons
+
+        if (window.lucide) {
+
+            lucide.createIcons();
+
+        }
+
+
+        // Back button functionality
+
+        document.getElementById(
+            "backButton"
+        ).addEventListener("click", function() {
+
+            if (
+                document.referrer &&
+                new URL(document.referrer).origin
+                    === window.location.origin
+            ) {
+
+                window.history.back();
+
+            } else {
+
+                window.location.href =
+                    {{ url_for('index') | tojson }};
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
