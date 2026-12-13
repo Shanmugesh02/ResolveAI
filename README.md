@@ -129,31 +129,31 @@ training data are excluded from version control.
 
 ### Overview Dashboard
 
-![Overview Dashboard](./customer_support_app/screenshots/dashboard.png)
+![Overview Dashboard](./screenshots/dashboard.png)
 
 ### Submit Ticket
 
-![Submit Ticket](./customer_support_app/screenshots/submit-ticket.png)
+![Submit Ticket](./screenshots/submit-ticket.png)
 
 ### Customer Login
 
-![Customer Login](./customer_support_app/screenshots/customer-login.png)
+![Customer Login](./screenshots/customer-login.png)
 
 ### Customer Dashboard
 
-![Customer Dashboard](./customer_support_app/screenshots/customer-dashboard.png)
+![Customer Dashboard](./screenshots/customer-dashboard.png)
 
 ### Administrator Login
 
-![Administrator Login](./customer_support_app/screenshots/admin-login.png)
+![Administrator Login](./screenshots/admin-login.png)
 
 ### Administrator Dashboard
 
-![Administrator Dashboard](./customer_support_app/screenshots/admin-dashboard.png)
+![Administrator Dashboard](./screenshots/admin-dashboard.png)
 
 ### AI Approval Settings
 
-![AI Settings](./customer_support_app/screenshots/ai-settings.png)
+![AI Settings](./screenshots/ai-settings.png)
 
 ## Installation
 
